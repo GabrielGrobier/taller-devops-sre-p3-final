@@ -1,0 +1,16 @@
+- name: Crear carpetas y archivos en servidor 
+  hosts: webservers
+
+  tasks:
+
+    - name: crear directorio 
+      ansible.builtin.file:
+        path: /tmp/devops
+        state: directory
+        mode: "0755"
+
+    - name: crear archivos
+      ansible.builtin.copy:
+        content: "Archivo creado en taller devops a traves de ansible"
+        dest: /tmp/devops/hola.txt
+        mode: "0644"

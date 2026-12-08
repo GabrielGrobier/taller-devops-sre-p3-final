@@ -1,0 +1,11 @@
+services:
+  ansible:
+    build: .
+    container_name: ansible
+    working_dir: /playbooks
+    volumes:
+      - ./playbooks:/playbooks
+      - ./.ssh:/keys
+    command: ["sleep", "infinity"]
+    stdin_open: true
+    tty: true

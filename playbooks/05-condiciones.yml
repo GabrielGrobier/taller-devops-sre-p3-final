@@ -1,0 +1,15 @@
+- name: condiciones en un sistema 
+  hosts: all
+  gather_facts: true 
+
+  tasks: 
+    - name: detectar cuando es amazon linux 
+      ansible.builtin.debug:
+        msg: "el servidor es un amazon linux "
+      when: ansible_facts['distribution'] == "Amazon"
+    
+    - name: detectar cuando es ubuntu 
+      ansible.builtin.debug:
+        msg: "el servidor es un ubuntu"
+      when: ansible_facts['distribution'] == "Ubuntu"
+      

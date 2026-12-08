@@ -1,0 +1,26 @@
+---
+- name: Generar configuracion utilizando templates
+  hosts: all
+  gather_facts: true
+
+  vars:
+    aplicacion: backend-api
+    ambiente: desarrollo
+    puerto: 8080
+
+  tasks:
+    - name: Generar archivo de configuracion
+      ansible.builtin.template:
+        src: templates/servidor.conf.j2
+        dest: /tmp/servidor.conf
+        mode: "0644"
+
+    - name: Consultar archivo generado
+      ansible.builtin.command:
+        cmd: cat /tmp/servidor.conf
+      register: configuracion
+      changed_when: false
+
+    - name: Mostrar configuracion
+      ansible.builtin.debug:
+        var: configuracion.stdout_lines

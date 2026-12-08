@@ -1,0 +1,13 @@
+# Archivo generado automaticamente por Ansible
+
+APP_NAME={{ aplicacion }}
+ENVIRONMENT={{ ambiente }}
+PORT={{ puerto }}
+
+# Informacion del servidor
+
+HOSTNAME={{ ansible_facts['hostname'] }}
+OS={{ ansible_facts['distribution'] }}
+ARCHITECTURE={{ ansible_facts['architecture'] }}
+CPU={{ ansible_facts['processor_vcpus'] }}
+RAM_MB={{ ansible_facts['memtotal_mb'] }}

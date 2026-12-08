@@ -1,0 +1,20 @@
+- name: instalar archivos 
+  hosts: all 
+  #sudo
+  become: true
+
+  tasks: 
+    - name: instalar git 
+      ansible.builtin.dnf:
+        name:  git 
+        state: present
+  
+
+    - name: instalar wget
+      ansible.builtin.dnf:
+        name: wget
+        state: present
+    - name: instalar docker 
+      ansible.builtin.dnf:
+        name: docker
+        state: present

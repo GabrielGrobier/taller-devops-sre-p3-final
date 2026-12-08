@@ -1,0 +1,24 @@
+---
+- name: Crear directorios utilizando loops
+  hosts: all
+
+  vars:
+    directorios:
+      - logs
+      - backups
+      - configuraciones
+      - aplicaciones
+
+  tasks:
+    - name: Crear directorio principal
+      ansible.builtin.file:
+        path: /tmp/devops
+        state: directory
+        mode: "0755"
+
+    - name: Crear subdirectorios
+      ansible.builtin.file:
+        path: "/tmp/devops/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ directorios }}"

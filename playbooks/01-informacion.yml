@@ -1,0 +1,25 @@
+- name: Obtener informacion del sistema 
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: mostrar el nombre del servidor 
+      ansible.builtin.debug:
+        var: ansible_facts['hostname']
+
+    - name: mostrar sistema operativo
+      ansible.builtin.debug:
+        var: ansible_facts['distribution']
+    
+    - name: mostrar memoria ram 
+      ansible.builtin.debug:
+        var: ansible_facts['memtotal_mb']
+
+    - name: mostrar cantidad de cpu
+      ansible.builtin.debug:
+        var: ansible_facts['processor_vcpus']
+
+
+
+  
+

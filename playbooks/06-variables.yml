@@ -1,0 +1,27 @@
+- name: Variables en un sistema 
+  hosts: all 
+
+  vars: 
+    directorio: /tmp/aplication
+    archivo: configuracion.txt 
+    ambiente: desarrollo 
+    aplicacion: mi-backend
+    puerto: 8080
+
+  
+  tasks:
+
+    - name: crear directorio
+      ansible.builtin.file:
+        path: "{{directorio}}"
+        state: directory
+        mode: "0755"
+    
+    - name: crear archivo de configuracion 
+      ansible.builtin.copy:
+        dest: "{{directorio}}/{{archivo}}"
+        content: |
+          APP_ENVIROMENT: {{ aplicacion }}
+          ENVIROMENT: {{ambiente}}
+          PORT: {{puerto}}
+        mode: "0644"

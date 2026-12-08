@@ -1,0 +1,20 @@
+- name: ejecutar comandos consola de linux 
+  hosts: webservers
+
+  tasks:
+    - name: consultar espacio en disco 
+      ansible.builtin.command:
+        cmd: df -h 
+      register: disco 
+      changed_when: false
+    
+    - name: mostrar info disco 
+      ansible.builtin.debug:
+        var: disco.stdout_lines
+
+    - name: habilitar docker 
+      ansible.builtin.shell:
+        cmd: | 
+          systemctl start docker 
+          systemctl enable docker 
+      become: true
